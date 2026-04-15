@@ -1,0 +1,27 @@
+﻿<div class='app-container'>
+  <header *ngIf='role'>
+    <nav>
+      <h1>Smart Warehouse System</h1>
+      <ul>
+        <li *ngIf='role === "ADMIN"'>
+          <a routerLink='/inventory'>Inventory</a>
+        </li>
+        <li *ngIf='role === "ADMIN"'>
+          <a routerLink='/orders'>Orders</a>
+        </li>
+        <li *ngIf='role === "STAFF"'>
+          <a routerLink='/stock'>Stock</a>
+        </li>
+        <li *ngIf='role === "SUPPLIER"'>
+          <a routerLink='/supplier'>Supplier</a>
+        </li>
+        <li>
+          <button (click)='logout()'>Logout</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>

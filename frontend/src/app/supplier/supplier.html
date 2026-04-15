@@ -1,0 +1,8 @@
+<h2>Supplier Orders</h2>
+
+<ul>
+  <li *ngFor="let order of orders">
+    {{order.id}} - {{order.status}}
+    <button (click)="updateStatus(order.id)">Deliver</button>
+  </li>
+</ul>

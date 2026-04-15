@@ -1,0 +1,17 @@
+<h2>Inventory</h2>
+
+<input [(ngModel)]="newItem.name" placeholder="Name" />
+<input [(ngModel)]="newItem.quantity" type="number" placeholder="Quantity" />
+<input [(ngModel)]="newItem.description" placeholder="Description" />
+
+<button (click)="addItem()">Add Item</button>
+
+<ul>
+    <li *ngFor="let item of items">
+        <input [(ngModel)]="item.name" placeholder="Name" />
+        <input [(ngModel)]="item.quantity" type="number" placeholder="Quantity" />
+        <input [(ngModel)]="item.description" placeholder="Description" />
+        <button (click)="updateItem(item)">Update</button>
+        <button (click)="deleteItem(item.id)">Delete</button>
+    </li>
+</ul>

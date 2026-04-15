@@ -1,0 +1,22 @@
+<h2>Stock Management</h2>
+
+<select [(ngModel)]="itemId">
+    <option value="">Select Item</option>
+    <option *ngFor="let item of items" [value]="item.id">{{ item.name }}</option>
+</select>
+<input [(ngModel)]="quantity" placeholder="Quantity" type="number">
+
+<select [(ngModel)]="type">
+    <option value="IN">IN</option>
+    <option value="OUT">OUT</option>
+</select>
+
+<button (click)="updateStock()">Update Stock</button>
+
+<h3>Stock Movements</h3>
+<ul>
+    <li *ngFor="let movement of movements">
+        Item: {{ movement.item?.name }} - Type: {{ movement.type }} - Quantity: {{ movement.quantity }} - Date: {{
+        movement.date }}
+    </li>
+</ul>
